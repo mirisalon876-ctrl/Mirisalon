@@ -325,18 +325,27 @@ document.addEventListener("DOMContentLoaded", () => {
     let nextAutoLaunchAt = 0;
 
     const DARK_PALETTES = [
-      ["#FFF6D6", "#FFE082", "#FFC845", "#FFFFFF"],
-      ["#FF5C7C", "#FF9EB0", "#FFD166", "#FFF2CC"],
-      ["#3EEB9C", "#A7F3D0", "#FFD166", "#E0F7FA"],
-      ["#5AB9FF", "#C4E6FF", "#FFE082", "#FFFFFF"],
-      ["#D48CFF", "#F3C4FB", "#FFD166", "#FFF8E7"]
+      ["#FFF8DF", "#FFE066", "#FFB703", "#FFFFFF"], // Champagne Oro & Diamante
+      ["#FF3366", "#FFD166", "#06D6A0", "#118AB2", "#FF7F50", "#E066FF"], // Fiesta Multicolor
+      ["#FF4D6D", "#FF9E00", "#FFEA00", "#2EC4B6", "#3A86FF", "#C77DFF"], // Arcoíris Gala
+      ["#FF4D6D", "#FF758F", "#FFB3C1", "#FFD166", "#FF9F1C"], // Rubí, Coral & Oro Rosa
+      ["#00F5D4", "#00BBF9", "#B5E48C", "#FEE440", "#FFFFFF"], // Turquesa Eléctrico & Lima
+      ["#F72585", "#B5179E", "#7209B7", "#4CC9F0", "#FFE066"], // Magenta, Violeta & Cian
+      ["#FF5400", "#FF7B00", "#FFBD00", "#FFE169", "#FFFFFF"], // Fuego Naranja & Ámbar
+      ["#3A86FF", "#4CC9F0", "#90E0EF", "#E0FBFC", "#FFD166"], // Zafiro, Cielo & Oro
+      ["#2DE28B", "#72EFDD", "#80FFDB", "#FFE082", "#FFFFFF"], // Esmeralda, Menta & Champagne
+      ["#FF2A85", "#FF70A6", "#FF9770", "#FFD670", "#E9FF70"] // Puesta de Sol Tropical
     ];
 
     const LIGHT_PALETTES = [
-      ["#B7791F", "#D99526", "#E8AE3B", "#8F5312"],
-      ["#A63442", "#D63447", "#C78A28", "#7B1A26"],
-      ["#1B6B4A", "#2D8A61", "#C78A28", "#124D34"],
-      ["#1D5FD6", "#6D28D9", "#C78A28", "#2563EB"]
+      ["#D90429", "#F77F00", "#2A9D8F", "#2563EB", "#7C3AED", "#DB2777"], // Arcoíris Multicolor
+      ["#E11D48", "#EC4899", "#F59E0B", "#FB7185", "#D97706"], // Coral, Fucsia & Ámbar
+      ["#0284C7", "#0D9488", "#059669", "#2563EB", "#D99526"], // Turquesa, Zafiro & Esmeralda
+      ["#7C3AED", "#C026D3", "#DB2777", "#4F46E5", "#E69F00"], // Amatista, Violeta & Magenta
+      ["#B7791F", "#EA580C", "#DC2626", "#D97706", "#F59E0B"], // Oro Imperial, Naranja & Rubí
+      ["#E63946", "#F4A261", "#06A77D", "#1D4ED8", "#9333EA"], // Carnaval Tropical
+      ["#E11D48", "#EA580C", "#CA8A04", "#16A34A", "#0891B2"], // Cítrico & Frambuesa
+      ["#9E1B32", "#D63447", "#C78A28", "#EC4899", "#7C3AED"] // Rubí, Rosa & Amatista
     ];
 
     const pickPalette = () => {
@@ -355,16 +364,23 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const spawnBurst = (x, y, styleOverride) => {
-      if (sparks.length > 760) return;
+      if (sparks.length > 820) return;
       const palette = pickPalette();
-      const styles = ["chrysanthemum", "willow", "doubleRing", "starburst", "peonyTwinkle"];
+      const styles = [
+        "chrysanthemum",
+        "willow",
+        "doubleRing",
+        "starburst",
+        "peonyTwinkle",
+        "kaleidoscope"
+      ];
       const style = styleOverride || styles[Math.floor(Math.random() * styles.length)];
 
       flashes.push({
         x,
         y,
-        radius: style === "willow" ? 58 : 44,
-        alpha: 0.45,
+        radius: style === "willow" ? 60 : 48,
+        alpha: 0.46,
         color: palette[0]
       });
 
@@ -389,34 +405,53 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       if (style === "doubleRing") {
-        const outerCount = 34;
+        const outerCount = 36;
         const outerSpeed = Math.random() * 1.6 + 4.2;
+        const outerColor = palette[0];
+        const innerColor = palette[2 % palette.length];
+        const coreColor = palette[4 % palette.length] || palette[1];
         for (let i = 0; i < outerCount; i++) {
           const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.06;
           const speed = outerSpeed * (0.94 + Math.random() * 0.12);
-          addSpark(Math.cos(angle) * speed, Math.sin(angle) * speed, palette[0], {
+          const c = i % 2 === 0 ? outerColor : palette[1 % palette.length];
+          addSpark(Math.cos(angle) * speed, Math.sin(angle) * speed, c, {
             drag: 0.962,
             gravity: 0.042,
             maxTrail: 7
           });
         }
-        const innerCount = 22;
+        const innerCount = 24;
         const innerSpeed = outerSpeed * 0.56;
         for (let i = 0; i < innerCount; i++) {
           const angle = (Math.PI * 2 * i) / innerCount;
-          addSpark(Math.cos(angle) * innerSpeed, Math.sin(angle) * innerSpeed, palette[2] || palette[1], {
+          addSpark(Math.cos(angle) * innerSpeed, Math.sin(angle) * innerSpeed, innerColor, {
             drag: 0.96,
             gravity: 0.04,
             twinkle: true,
             maxTrail: 5
           });
         }
+        for (let i = 0; i < 12; i++) {
+          const angle = (Math.PI * 2 * i) / 12;
+          const speed = outerSpeed * 0.28;
+          addSpark(Math.cos(angle) * speed, Math.sin(angle) * speed, coreColor, {
+            drag: 0.95,
+            gravity: 0.035,
+            twinkle: true,
+            maxTrail: 4
+          });
+        }
       } else if (style === "willow") {
-        const count = 48;
+        const count = 52;
+        const isMulticolorWillow = Math.random() < 0.6;
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 3.4 + 1.4;
-          const color = i % 3 === 0 ? palette[1] : palette[0];
+          const speed = Math.random() * 3.5 + 1.4;
+          const color = isMulticolorWillow
+            ? palette[i % palette.length]
+            : i % 3 === 0
+              ? palette[1 % palette.length]
+              : palette[0];
           addSpark(Math.cos(angle) * speed, Math.sin(angle) * speed - 0.4, color, {
             drag: 0.956,
             gravity: 0.068,
@@ -426,8 +461,25 @@ document.addEventListener("DOMContentLoaded", () => {
             twinkle: i % 4 === 0
           });
         }
+      } else if (style === "kaleidoscope") {
+        const arms = 12;
+        const perArm = 5;
+        for (let arm = 0; arm < arms; arm++) {
+          const baseAngle = (Math.PI * 2 * arm) / arms;
+          const armColor = palette[arm % palette.length];
+          for (let j = 0; j < perArm; j++) {
+            const angle = baseAngle + (Math.random() - 0.5) * 0.14;
+            const speed = 1.6 + j * 0.85 + Math.random() * 0.35;
+            addSpark(Math.cos(angle) * speed, Math.sin(angle) * speed, armColor, {
+              drag: 0.964,
+              gravity: 0.045,
+              maxTrail: 7,
+              twinkle: j >= 3
+            });
+          }
+        }
       } else if (style === "starburst") {
-        const points = 40;
+        const points = 42;
         const baseRot = Math.random() * Math.PI;
         for (let i = 0; i < points; i++) {
           const angle = (Math.PI * 2 * i) / points;
@@ -442,7 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } else {
         const isTwinkle = style === "peonyTwinkle";
-        const count = isTwinkle ? 58 : 50;
+        const count = isTwinkle ? 60 : 54;
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = Math.random() * 3.8 + 1.6;
@@ -458,7 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const launchRocket = (targetX, targetY, styleOverride) => {
-      if (!fireworksEnabled || rockets.length > 14) return;
+      if (!fireworksEnabled || document.hidden || rockets.length > 14) return;
       const tx = typeof targetX === "number" ? targetX : fwW * (0.14 + Math.random() * 0.72);
       const ty = typeof targetY === "number" ? targetY : fwH * (0.12 + Math.random() * 0.36);
       const startX = tx + (Math.random() - 0.5) * Math.min(160, fwW * 0.2);
@@ -496,7 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!fireworksEnabled) return;
           const x = fwW * (0.12 + (0.76 * i) / Math.max(1, count - 1) + (Math.random() - 0.5) * 0.08);
           const y = fwH * (0.14 + Math.random() * 0.28);
-          const styles = ["willow", "doubleRing", "starburst", "chrysanthemum"];
+          const styles = ["kaleidoscope", "willow", "doubleRing", "starburst", "peonyTwinkle", "chrysanthemum"];
           launchRocket(x, y, styles[i % styles.length]);
         }, i * 165);
       }
@@ -607,9 +659,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const p0 = s.trail[t - 1];
           const p1 = s.trail[t];
           const ratio = t / s.trail.length;
-          fwCtx.globalAlpha = drawAlpha * ratio * (isDark ? 0.88 : 0.78);
+          fwCtx.globalAlpha = drawAlpha * ratio * (isDark ? 0.9 : 0.88);
           fwCtx.strokeStyle = s.color;
-          fwCtx.lineWidth = s.size * ratio;
+          fwCtx.lineWidth = (s.size + (isDark ? 0 : 0.55)) * ratio;
           fwCtx.beginPath();
           fwCtx.moveTo(p0.x, p0.y);
           fwCtx.lineTo(p1.x, p1.y);
@@ -617,18 +669,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Halo suave y núcleo brillante
-        if (isDark) {
-          fwCtx.globalAlpha = drawAlpha * 0.25;
-          fwCtx.fillStyle = s.color;
-          fwCtx.beginPath();
-          fwCtx.arc(s.x, s.y, s.size * 2.4, 0, Math.PI * 2);
-          fwCtx.fill();
-        }
+        fwCtx.globalAlpha = drawAlpha * (isDark ? 0.25 : 0.22);
+        fwCtx.fillStyle = s.color;
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, s.size * 2.4, 0, Math.PI * 2);
+        fwCtx.fill();
 
         fwCtx.globalAlpha = drawAlpha;
         fwCtx.fillStyle = isDark ? "#FFFFFF" : s.color;
         fwCtx.beginPath();
-        fwCtx.arc(s.x, s.y, s.size * 0.85, 0, Math.PI * 2);
+        fwCtx.arc(s.x, s.y, s.size * (isDark ? 0.85 : 1.05), 0, Math.PI * 2);
         fwCtx.fill();
         fwCtx.restore();
       }
@@ -657,7 +707,7 @@ document.addEventListener("DOMContentLoaded", () => {
     syncFireworksUI();
 
     if (fireworksEnabled) {
-      window.setTimeout(() => launchCelebrationSalvo(3), 380);
+      window.setTimeout(() => launchCelebrationSalvo(3), 120);
     }
 
     if (fireworksToggle) {
@@ -958,9 +1008,24 @@ document.addEventListener("DOMContentLoaded", () => {
   updateOpenStatus();
 
   // ==========================================================================
-  // 4. Animación suave al hacer scroll (IntersectionObserver)
+  // 4. Animación suave al hacer scroll (IntersectionObserver + respaldo por vista/ancla)
   // ==========================================================================
-  const revealElements = document.querySelectorAll(".reveal");
+  const revealElements = Array.from(document.querySelectorAll(".reveal"));
+
+  const revealInViewport = () => {
+    const triggerBottom = window.innerHeight * 0.98;
+    const activeHash = window.location.hash;
+    const hashSection = activeHash ? document.querySelector(activeHash) : null;
+
+    revealElements.forEach((el) => {
+      if (el.classList.contains("visible")) return;
+      const rect = el.getBoundingClientRect();
+      const inTargetHash = hashSection && (hashSection === el || hashSection.contains(el));
+      if (rect.top <= triggerBottom || inTargetHash) {
+        el.classList.add("visible");
+      }
+    });
+  };
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -972,10 +1037,15 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
     revealElements.forEach((el) => observer.observe(el));
+    window.addEventListener("scroll", revealInViewport, { passive: true });
+    window.addEventListener("hashchange", revealInViewport);
+    window.addEventListener("load", revealInViewport);
+    window.setTimeout(revealInViewport, 80);
+    revealInViewport();
   } else {
     revealElements.forEach((el) => el.classList.add("visible"));
   }

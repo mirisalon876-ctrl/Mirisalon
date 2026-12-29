@@ -356,8 +356,9 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  max-width: 1340px;
   height: 78px;
-  gap: 14px;
+  gap: 10px;
 }
 
 .brand-logo {
@@ -422,11 +423,11 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 12px;
 }
 
 .nav-link {
-  font-size: 0.87rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--text-body);
   position: relative;
@@ -466,14 +467,19 @@ ul {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.nav-actions .btn-sm {
+  padding: 8px 13px;
+  font-size: 0.8rem;
 }
 
 /* Botón de Música Navideña (Play / Stop) en Navbar */
 .music-nav-toggle {
-  height: 38px;
-  padding: 0 13px;
+  height: 36px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--rose-primary);
   background: var(--bg-card);
@@ -482,7 +488,7 @@ ul {
   align-items: center;
   gap: 6px;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
@@ -516,21 +522,22 @@ ul {
 
 /* Botón de Luces Navideñas */
 .lights-toggle {
-  height: 38px;
-  padding: 0 13px;
+  height: 36px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-subtle);
   background: var(--bg-card);
   color: var(--text-dark);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
   box-shadow: var(--shadow-sm);
+  white-space: nowrap;
 }
 
 .lights-toggle:hover {
@@ -566,8 +573,8 @@ ul {
 
 /* Botón de cambio de tema */
 .theme-toggle {
-  height: 38px;
-  padding: 0 13px;
+  height: 36px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--gold-accent);
   background: var(--bg-card);
@@ -575,14 +582,15 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
+  white-space: nowrap;
 }
 
 .theme-toggle:hover {
@@ -1229,8 +1237,8 @@ ul {
 
 .floating-newyear-medallion {
   position: absolute;
-  bottom: 26px;
-  right: -18px;
+  top: 158px;
+  left: -24px;
   width: 86px;
   height: 86px;
   border-radius: 50%;
@@ -1842,7 +1850,7 @@ ul {
 
 .newyear-toast-copy {
   flex: 1;
-  min-width: 240px;
+  min-width: min(100%, 220px);
 }
 
 .newyear-toast-copy strong {
@@ -2543,8 +2551,8 @@ ul {
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .reveal.visible {
@@ -2563,19 +2571,7 @@ ul {
   }
 }
 
-@media (max-width: 1180px) {
-  .nav-links {
-    gap: 13px;
-  }
-  .nav-link {
-    font-size: 0.82rem;
-  }
-  .nav-actions {
-    gap: 8px;
-  }
-}
-
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav-links {
     position: absolute;
     top: 78px;
@@ -2653,28 +2649,35 @@ ul {
   }
 
   .brand-logo {
-    gap: 9px;
+    gap: 8px;
+    flex-shrink: 1;
     min-width: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .brand-logo-img {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
   }
 
   .brand-name {
-    font-size: 1.24rem;
+    font-size: 1.2rem;
     white-space: nowrap;
   }
 
   .brand-tagline {
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
     white-space: nowrap;
   }
 
   .nav-actions {
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-actions .btn {
@@ -2752,11 +2755,12 @@ ul {
   }
 
   .floating-newyear-medallion {
-    top: 90px;
+    top: 88px;
     right: 12px;
+    left: auto;
     bottom: auto;
-    width: 72px;
-    height: 72px;
+    width: 70px;
+    height: 70px;
   }
 
   .floating-newyear-medallion strong {
@@ -2869,10 +2873,16 @@ ul {
   /* Botones compactos en barra superior para que nada se corte en celulares */
   .lights-toggle,
   .theme-toggle {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     justify-content: center;
+  }
+
+  .music-nav-toggle {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.74rem;
   }
 
   .lights-toggle span:not(.lights-toggle-dot),
@@ -2881,11 +2891,16 @@ ul {
   }
 
   .mobile-menu-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     align-items: center;
     justify-content: center;
+  }
+
+  .newyear-countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .gallery-grid {
@@ -2918,32 +2933,29 @@ ul {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .brand-tagline {
     display: none;
   }
 
   .brand-name {
-    font-size: 1.12rem;
+    font-size: 1.14rem;
   }
 
   .brand-logo-img {
     width: 36px;
     height: 36px;
   }
+}
 
+@media (max-width: 400px) {
   .music-nav-toggle {
     padding: 0 8px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
 
   .hero-img-main {
     height: 300px;
-  }
-
-  .newyear-countdown-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
   }
 
   .music-floating-player {
